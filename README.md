@@ -1,7 +1,7 @@
 📌 APC Calculator System Using Linked List in C
 📖 Project Overview
 
-This project is a Modular Calculator System developed in C programming language as part of the APC (Advanced Programming in C) course.
+This project is a Modular Calculator System developed in C programming language as part of the APC (arbitary precise calculator)
 
 The system is implemented using Linked List data structure to store and manage calculation history dynamically.
 It follows modular programming and algorithmic design principles to ensure efficiency, scalability, and maintainability.
