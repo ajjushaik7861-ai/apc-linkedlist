@@ -1,90 +1,44 @@
-📌 APC Calculator System Using Linked List in C
-📖 Project Overview
+# Modular Calculator with Linked-List History (C)
 
-This project is a Modular Calculator System developed in C programming language as part of the APC (arbitary precise calculator)
+A menu-driven calculator in C, built as a modular project from my embedded systems training. Each operation lives in its own module, and every calculation is stored in a singly linked list that you can view later.
 
-The system is implemented using Linked List data structure to store and manage calculation history dynamically.
-It follows modular programming and algorithmic design principles to ensure efficiency, scalability, and maintainability.
+## Features
 
-Each arithmetic operation is implemented in a separate module.
+- Menu-driven interface
+- Operations: addition, subtraction, multiplication, division, power
+- Calculation history stored in a singly linked list (dynamic memory allocation)
+- Divide-by-zero validation
+- Makefile-based build
 
-✨ Key Features
+## Tech Stack
 
-Menu-driven interface
+C | GCC | Make | Linked list | Dynamic memory
 
-Modular programming structure
+## Project Structure
 
-Linked List implementation
-
-Dynamic memory allocation
-
-Calculation history storage
-
-Makefile-based compilation
-
-Error handling
-
-Clean and readable code
-
-🧮 Supported Operations
-
-➕ Addition
-
-➖ Subtraction
-
-✖️ Multiplication
-
-➗ Division
-
-🔢 Power
-
-🛠️ Technologies Used
-Category	Technology
-Language	C
-Compiler	GCC
-Build Tool	Make
-OS	Windows / Linux / macOS
-Standard	ANSI C
-📂 Project Structure
+```
 APC-Calculator/
-│
-├── main.c              # Main controller
-├── apc.h               # Header file
-├── Common.c            # Utility functions
-│
-├── addition.c
-├── subtraction.c
-├── multiplication.c
-├── division.c
-├── power.c
-│
-├── linkedlist.c        # Linked list implementation
-├── history.c           # Calculation history
-│
-├── *.o
-├── calculator
+├── main.c            # Menu and control flow
+├── apc.h             # Shared declarations
+├── Common.c          # Utility functions
+├── addition.c  subtraction.c  multiplication.c  division.c  power.c
+├── linkedlist.c      # Linked list implementation
+├── history.c         # Calculation history
 ├── Makefile
 └── README.md
+```
 
-🏗️ System Architecture
-User Interface (main.c)
-        ↓
-Controller Layer
-        ↓
-Operation Modules
-        ↓
-Linked List Manager
-        ↓
-Memory Layer
+## Architecture
 
+```
+main.c (menu) -> operation modules -> linked list manager -> heap memory
+```
 
-The linked list stores each calculation result dynamically.
+## Data Structure
 
-📊 Data Structure Used: Linked List
+Each calculation is one node in a singly linked list:
 
-This project uses a Singly Linked List to store calculation history.
-
-Node Structure
+```c
 struct Node {
     double num1;
     double num2;
@@ -92,153 +46,53 @@ struct Node {
     double result;
     struct Node* next;
 };
+```
 
+| Operation | Complexity |
+|---|---|
+| Insert a calculation | O(1) with a tail pointer |
+| Display history | O(n) |
+| Clear history | O(n) |
 
-Each node stores:
+## Build and Run
 
-First operand
-
-Second operand
-
-Operator used
-
-Result
-
-Pointer to next node
-
-Linked List Operations Implemented
-Operation	Description	Complexity
-Insert	Add new calculation	O(1)
-Traverse	Display history	O(n)
-Delete	Clear history	O(n)
-Search	Find record	O(n)
-⚙️ Algorithms Implemented
-1️⃣ Menu Control Algorithm
-
-Controls user interaction.
-
-Repeat
-  Display Menu
-  Get Choice
-  Execute Operation
-Until Exit
-
-
-Complexity: O(1)
-
-2️⃣ Calculation Storage Algorithm (Linked List Insertion)
-Create New Node
-Store operands and result
-Link node at end
-Update head pointer
-
-
-Complexity: O(1)
-
-3️⃣ History Display Algorithm (Traversal)
-temp = head
-While temp != NULL
-  Print data
-  temp = temp->next
-
-
-Complexity: O(n)
-
-4️⃣ Division Validation Algorithm
-If denominator == 0
-  Display error
-Else
-  Perform division
-
-
-Complexity: O(1)
-
-5️⃣ Power Calculation Algorithm
-
-Uses standard exponentiation.
-
-result = pow(base, exponent)
-
-
-Complexity: O(1)
-
-⚙️ Installation & Setup
-Clone Repository
-git clone https://github.com/your-username/APC-LinkedList-Calculator.git
-cd APC-LinkedList-Calculator
-
-Compile Using Makefile
+```bash
+git clone https://github.com/ajjushaik7861-ai/apc-linkedlist.git
+cd apc-linkedlist
 make
-
-Manual Compilation
-gcc main.c Common.c addition.c subtraction.c multiplication.c division.c power.c linkedlist.c history.c -o calculator
-
-▶️ How to Run
 ./calculator
+```
 
+## Sample Output
 
-On Windows:
-
-calculator.exe
-
-📌 Sample Output
+```
 ----- Calculator Menu -----
-
-1. Addition
-2. Subtraction
-3. Multiplication
-4. Division
-5. Power
-6. View History
-7. Exit
+1. Addition  2. Subtraction  3. Multiplication
+4. Division  5. Power  6. View History  7. Exit
 
 Enter choice: 6
-
 --- Calculation History ---
 10 + 20 = 30
 15 * 4 = 60
 25 / 5 = 5
+```
 
-🎯 Learning Outcomes
+## Limitations
 
-Understanding Linked List in C
+- Uses `double` arithmetic, so it is not arbitrary precision
+- History is kept in memory only and is lost when the program exits
 
-Dynamic memory allocation
+## Future Work
 
-Modular programming
+- True arbitrary precision using digit-by-digit arithmetic on doubly linked lists
+- File-based history storage
+- Stack-based expression evaluation
 
-Algorithm design
+## What I Learned
 
-File organization
+Linked lists in C, dynamic memory allocation and freeing, modular program design, and Makefile builds.
 
-Memory management
+## Author
 
-Debugging techniques
-
-🚀 Future Enhancements
-
-Doubly linked list implementation
-
-Stack-based expression evaluation
-
-File-based history storage
-
-GUI version
-
-Scientific calculator
-
-🤝 Contribution Guidelines
-
-Fork repository
-
-Create branch
-
-Commit changes
-
-Push changes
-
-Create Pull Request
-
-👨‍💻 Author
-
-MD Abdul Azeez
+**MD Abdul Azeez**, Embedded Systems | Firmware Developer (B.Tech ECE)
+[LinkedIn](https://linkedin.com/in/md-abdul-azeez-424211280) | mdabdulazeez1602@gmail.com
